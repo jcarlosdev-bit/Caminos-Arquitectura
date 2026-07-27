@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caminos Arquitecto — César Caminos Fernández | Vivienda, reformas y BIM</title>
+<meta name="description" content="Estudio del arquitecto César Caminos Fernández. Vivienda de obra nueva, reformas, eficiencia energética, accesibilidad y metodología BIM, con un proceso técnico claro de principio a fin.">
+<meta name="theme-color" content="#14140F">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314140F'/%3E%3Cline x1='8' y1='16' x2='24' y2='16' stroke='%23EEF1F0' stroke-width='2'/%3E%3Cline x1='16' y1='8' x2='16' y2='24' stroke='%23EEF1F0' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   CAMINOS ARQUITECTO — hoja de estilos
+   Paleta: hormigón claro + negro perfilería + bronce cálido
+   ============================================================ */
+
+:root{
+  --stone:#EEF1F0;
+  --stone-dim:#E4E8E5;
+  --paper:#FFFFFF;
+  --ink:#14140F;
+  --ink-soft:#4B4D48;
+  --ink-faint:#8A8C86;
+  --bronze:#A9784F;
+  --bronze-text:#8C6238;
+  --glass:#D8E2DC;
+
+  --serif:'Fraunces', Georgia, serif;
+  --sans:'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --mono:'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
+
+  --container:1180px;
+  --gutter:clamp(24px, 5vw, 64px);
+
+  --fs-h1:clamp(2.6rem, 2rem + 3vw, 5.2rem);
+  --fs-h2:clamp(2rem, 1.5rem + 1.8vw, 3.1rem);
+  --fs-h3:clamp(1.3rem, 1.15rem + 0.5vw, 1.6rem);
+  --fs-lead:clamp(1.05rem, 1rem + 0.3vw, 1.25rem);
+
+  --ease:cubic-bezier(.65,0,.35,1);
+}
+
+*, *::before, *::after{ box-sizing:border-box; }
+html{ scroll-padding-top:96px; }
+@media (prefers-reduced-motion: no-preference){
+  html{ scroll-behavior:smooth; }
+}
+
+body{
+  margin:0;
+  background:var(--stone);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+
+h1,h2,h3{
+  font-family:var(--serif);
+  font-weight:500;
+  line-height:1.08;
+  margin:0;
+  color:var(--ink);
+  letter-spacing:-0.01em;
+}
+h1{ font-size:var(--fs-h1); font-weight:400; }
+h2{ font-size:var(--fs-h2); }
+h3{ font-size:var(--fs-h3); font-weight:500; }
+
+p{ margin:0 0 1em; color:var(--ink-soft); }
+p:last-child{ margin-bottom:0; }
+
+a{ color:inherit; text-decoration:none; }
+
+img,svg{ display:block; max-width:100%; }
+
+ul,ol{ margin:0; padding:0; list-style:none; }
+
+button{ font:inherit; background:none; border:none; cursor:pointer; color:inherit; }
+
+input, textarea, select{
+  font:inherit;
+  color:inherit;
+  background:var(--paper);
+  border:1px solid var(--ink-faint);
+  border-radius:2px;
+}
+
+:focus-visible{ outline:2px solid var(--bronze); outline-offset:3px; }
+
+.skip-link{
+  position:absolute;
+  left:-999px;
+  top:0;
+  background:var(--ink);
+  color:var(--stone);
+  padding:12px 20px;
+  z-index:1000;
+  font-family:var(--mono);
+  font-size:.85rem;
+}
+.skip-link:focus{ left:12px; top:12px; }
+
+/* ---------- utilidades de tipografía ---------- */
+
+.eyebrow{
+  font-family:var(--mono);
+  font-size:.72rem;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--bronze-text);
+  margin:0 0 18px;
+}
+.eyebrow--light{ color:var(--glass); }
+
+.section-inner{
+  max-width:var(--container);
+  margin:0 auto;
+  padding-inline:var(--gutter);
+}
+
+.section-head{
+  max-width:640px;
+  margin-bottom:clamp(40px,6vw,72px);
+}
+.section-intro{
+  font-size:var(--fs-lead);
+  margin-top:16px;
+}
+
+/* ---------- botones ---------- */
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-family:var(--sans);
+  font-weight:600;
+  font-size:.95rem;
+  padding:15px 30px;
+  border:1px solid var(--ink);
+  border-radius:2px;
+  transition:background-color .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease);
+  white-space:nowrap;
+}
+.btn--primary{
+  background:var(--ink);
+  color:var(--stone);
+}
+.btn--primary:hover{
+  background:var(--bronze);
+  border-color:var(--bronze);
+  color:var(--ink);
+}
+.btn--ghost{
+  background:transparent;
+  border-color:transparent;
+  color:var(--ink);
+  padding-left:0;
+  padding-right:0;
+  text-decoration:underline;
+  text-decoration-color:var(--ink-faint);
+  text-underline-offset:5px;
+}
+.btn--ghost:hover{ text-decoration-color:var(--bronze); color:var(--bronze-text); }
+.btn--light{
+  background:var(--stone);
+  border-color:var(--stone);
+  color:var(--ink);
+}
+.btn--light:hover{ background:var(--bronze); border-color:var(--bronze); color:var(--ink); }
+.btn--small{ padding:10px 20px; font-size:.85rem; }
+
+/* ---------- marcas de esquina (elemento de firma) ----------
+   Referencia visual tomada de las cruces de registro de los
+   planos técnicos: aparece en el hero, el retrato, la ficha de
+   proyecto y el bloque de contacto para hilvanar todo el sitio. */
+
+.corner-marks{ position:relative; }
+.mark{ position:absolute; width:16px; height:16px; pointer-events:none; }
+.mark::before,.mark::after{ content:''; position:absolute; background:var(--ink); }
+.mark::before{ top:50%; left:0; width:100%; height:1px; transform:translateY(-50%); }
+.mark::after{ left:50%; top:0; height:100%; width:1px; transform:translateX(-50%); }
+.mark--tl{ top:-8px; left:-8px; }
+.mark--tr{ top:-8px; right:-8px; }
+.mark--bl{ bottom:-8px; left:-8px; }
+.mark--br{ bottom:-8px; right:-8px; }
+.corner-marks--light .mark::before,
+.corner-marks--light .mark::after{ background:var(--glass); }
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(238,241,240,.88);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(20,20,15,.1);
+}
+.header-inner{
+  max-width:var(--container);
+  margin:0 auto;
+  padding:18px var(--gutter);
+  display:flex;
+  align-items:center;
+  gap:32px;
+}
+.logo{ display:flex; flex-direction:column; margin-right:auto; line-height:1; }
+.logo__main{ font-family:var(--serif); font-size:1.15rem; letter-spacing:.02em; }
+.logo__sub{ font-family:var(--mono); font-size:.6rem; letter-spacing:.22em; color:var(--ink-faint); margin-top:3px; }
+
+.main-nav ul{ display:flex; gap:34px; }
+.main-nav a{
+  font-size:.92rem;
+  font-weight:500;
+  position:relative;
+  padding-bottom:4px;
+}
+.main-nav a::after{
+  content:'';
+  position:absolute; left:0; bottom:0;
+  width:100%; height:1px;
+  background:var(--bronze);
+  transform:scaleX(0);
+  transform-origin:right;
+  transition:transform .3s var(--ease);
+}
+.main-nav a:hover::after{ transform:scaleX(1); transform-origin:left; }
+
+.header-cta{ flex-shrink:0; }
+
+.nav-toggle{
+  display:none;
+  flex-direction:column;
+  justify-content:center;
+  gap:5px;
+  width:32px;
+  height:32px;
+  flex-shrink:0;
+}
+.nav-toggle span{
+  display:block;
+  width:100%;
+  height:1.5px;
+  background:var(--ink);
+  transition:transform .3s var(--ease), opacity .3s var(--ease);
+}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){ transform:translateY(6.5px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span:nth-child(2){ opacity:0; }
+.nav-toggle[aria-expanded="true"] span:nth-child(3){ transform:translateY(-6.5px) rotate(-45deg); }
+
+.mobile-nav{
+  display:none;
+  max-height:0;
+  overflow:hidden;
+  transition:max-height .35s var(--ease);
+  border-top:1px solid rgba(20,20,15,.1);
+}
+.mobile-nav.is-open{ max-height:320px; }
+.mobile-nav ul{ padding:8px var(--gutter) 20px; display:flex; flex-direction:column; }
+.mobile-nav a{ display:block; padding:12px 0; font-size:1.05rem; border-bottom:1px solid rgba(20,20,15,.08); }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+
+.hero{ padding-block:clamp(56px,9vw,110px) clamp(72px,10vw,130px); overflow:hidden; }
+.hero-inner{
+  max-width:var(--container);
+  margin:0 auto;
+  padding-inline:var(--gutter);
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:clamp(32px,6vw,72px);
+  align-items:center;
+}
+.hero-copy h1{ margin-bottom:24px; }
+.hero-subtitle{ font-size:var(--fs-lead); max-width:46ch; margin-bottom:34px; }
+.hero-actions{ display:flex; align-items:center; flex-wrap:wrap; gap:28px; margin-bottom:30px; }
+.hero-meta{ font-family:var(--mono); font-size:.75rem; letter-spacing:.06em; color:var(--ink-faint); text-transform:uppercase; }
+
+.hero-visual{ width:100%; }
+.hero-illustration{ width:100%; height:auto; }
+.hero-illustration text{ font-family:var(--mono); font-size:13px; letter-spacing:.04em; fill:var(--ink-soft); }
+
+/* ============================================================
+   SOBRE MÍ
+   ============================================================ */
+
+.about{ padding-block:clamp(72px,10vw,140px); background:var(--paper); }
+.about-grid{
+  display:grid;
+  grid-template-columns:.85fr 1.15fr;
+  gap:clamp(40px,7vw,90px);
+  align-items:start;
+}
+.portrait-frame{
+  aspect-ratio:4/5;
+  background:var(--stone);
+  border:1px solid var(--ink-faint);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  gap:14px;
+  padding:24px;
+}
+.portrait-mono{ font-family:var(--serif); font-size:3.4rem; color:var(--bronze); }
+.portrait-caption{ font-family:var(--mono); font-size:.68rem; letter-spacing:.08em; color:var(--ink-faint); text-transform:uppercase; line-height:1.7; }
+.credentials{ font-family:var(--mono); font-size:.72rem; letter-spacing:.06em; color:var(--ink-faint); text-transform:uppercase; margin-top:18px; text-align:center; }
+
+.pull-quote{
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:clamp(1.3rem,1.1rem+1vw,1.7rem);
+  color:var(--ink);
+  border-left:2px solid var(--bronze);
+  padding-left:22px;
+  margin:0 0 28px;
+}
+.about-copy p{ font-size:1.02rem; max-width:64ch; }
+.about-copy p + p{ margin-top:20px; }
+
+/* ============================================================
+   SERVICIOS
+   ============================================================ */
+
+.services{ padding-block:clamp(72px,10vw,140px); }
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  background:var(--ink-faint);
+  border:1px solid var(--ink-faint);
+}
+.service-card{
+  background:var(--stone);
+  padding:clamp(28px,3vw,44px) clamp(24px,2.6vw,36px);
+  display:flex;
+  flex-direction:column;
+}
+.service-icon{ width:44px; height:44px; margin-bottom:26px; }
+.service-icon svg{ width:100%; height:100%; }
+.service-card h3{ margin-bottom:8px; }
+.service-tagline{
+  font-family:var(--serif);
+  font-style:italic;
+  color:var(--bronze-text);
+  font-size:1rem;
+  margin-bottom:16px;
+}
+.service-card > p{ font-size:.96rem; margin-bottom:24px; }
+.tag-list{ display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; }
+.tag-list li{
+  font-family:var(--mono);
+  font-size:.68rem;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  border:1px solid var(--ink-faint);
+  padding:6px 10px;
+  color:var(--ink-soft);
+}
+
+/* ============================================================
+   MÉTODO / PLANTILLA DE PROYECTO
+   ============================================================ */
+
+.method{ padding-block:clamp(72px,10vw,140px); background:var(--paper); }
+
+.steps{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:28px;
+  position:relative;
+  margin-bottom:clamp(56px,8vw,100px);
+}
+.steps::before{
+  content:'';
+  position:absolute;
+  top:26px;
+  left:0;
+  right:0;
+  height:1px;
+  background:var(--ink-faint);
+  z-index:0;
+}
+.step{ position:relative; z-index:1; }
+.step-number{
+  display:block;
+  font-family:var(--mono);
+  font-size:.85rem;
+  color:var(--paper);
+  background:var(--ink);
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:20px;
+}
+.step h3{ font-size:1.15rem; margin-bottom:10px; }
+.step p{ font-size:.92rem; }
+
+.case-example{ background:var(--stone); border:1px solid var(--ink-faint); padding:clamp(28px,4vw,52px); }
+.case-badge{
+  display:inline-block;
+  font-family:var(--mono);
+  font-size:.66rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--bronze-text);
+  border:1px solid var(--bronze);
+  padding:5px 10px;
+  margin-bottom:22px;
+}
+.case-head{ display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:32px; padding-bottom:24px; border-bottom:1px solid var(--ink-faint); }
+.case-head h3{ font-size:1.6rem; }
+.case-meta{ font-family:var(--mono); font-size:.75rem; letter-spacing:.04em; color:var(--ink-faint); text-transform:uppercase; margin:0; }
+
+.case-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:32px 40px; }
+.case-label{
+  display:block;
+  font-family:var(--mono);
+  font-size:.7rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--bronze-text);
+  margin-bottom:10px;
+}
+.case-block p{ font-size:.94rem; }
+.case-data{ font-family:var(--mono); font-size:.85rem; color:var(--ink); letter-spacing:.01em; }
+
+.gallery-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:8px; }
+.gallery-tile{
+  aspect-ratio:1;
+  background:var(--paper);
+  border:1px solid var(--ink-faint);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:10px;
+}
+.gallery-tile svg{ width:34px; height:34px; }
+.gallery-tile span{ font-family:var(--mono); font-size:.62rem; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-faint); }
+
+.case-note{ margin-top:30px; padding-top:20px; border-top:1px dashed var(--ink-faint); font-family:var(--mono); font-size:.78rem; color:var(--ink-faint); }
+
+/* ============================================================
+   CONTACTO
+   ============================================================ */
+
+.contact{ padding-block:clamp(72px,10vw,140px); background:var(--ink); color:var(--stone); }
+.contact-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:clamp(40px,7vw,90px);
+  align-items:start;
+}
+.contact h2{ color:var(--stone); margin-bottom:22px; }
+.contact-copy > p{ color:var(--glass); font-size:var(--fs-lead); max-width:44ch; }
+.contact-note{ font-family:var(--mono); font-size:.78rem; letter-spacing:.03em; color:var(--bronze); text-transform:uppercase; margin-top:20px !important; }
+
+.contact-details{ margin-top:44px; display:flex; flex-direction:column; gap:18px; }
+.contact-details li{ display:flex; flex-direction:column; gap:3px; border-top:1px solid rgba(216,226,220,.2); padding-top:14px; }
+.contact-details span{ font-family:var(--mono); font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint); }
+.contact-details a{ font-size:1.05rem; }
+.contact-details a:hover{ color:var(--bronze); }
+
+.contact-form{ display:flex; flex-direction:column; gap:18px; }
+.form-row{ display:flex; flex-direction:column; gap:8px; }
+.form-row label{ font-family:var(--mono); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--glass); display:flex; gap:6px; }
+.form-row label span{ text-transform:none; letter-spacing:0; color:var(--ink-faint); }
+.form-row input, .form-row select, .form-row textarea{
+  padding:13px 14px;
+  background:rgba(238,241,240,.06);
+  border:1px solid rgba(216,226,220,.35);
+  color:var(--stone);
+}
+.form-row textarea{ resize:vertical; min-height:110px; }
+.form-row input::placeholder, .form-row textarea::placeholder{ color:var(--ink-faint); }
+.form-row input:focus, .form-row select:focus, .form-row textarea:focus{ border-color:var(--bronze); }
+.contact-form .btn{ align-self:flex-start; margin-top:6px; }
+.form-note{ font-family:var(--mono); font-size:.7rem; color:var(--ink-faint); margin-top:-6px; }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+
+.site-footer{ background:var(--ink); color:var(--glass); padding-block:34px; border-top:1px solid rgba(216,226,220,.15); }
+.footer-inner{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px; }
+.footer-brand{ font-family:var(--serif); font-size:1rem; letter-spacing:.02em; color:var(--stone); line-height:1.5; }
+.footer-brand span{ display:block; font-family:var(--mono); font-size:.68rem; letter-spacing:.06em; color:var(--ink-faint); text-transform:uppercase; margin-top:2px; }
+.footer-links, .footer-social{ display:flex; gap:20px; }
+.footer-links a, .footer-social a{ font-size:.82rem; color:var(--glass); }
+.footer-links a:hover, .footer-social a:hover{ color:var(--bronze); }
+.footer-copy{ width:100%; font-family:var(--mono); font-size:.68rem; color:var(--ink-faint); margin-top:10px; }
+
+/* ============================================================
+   REVEAL AL HACER SCROLL (progresivo, seguro sin JS)
+   ============================================================ */
+.reveal{ transition:opacity .7s var(--ease), transform .7s var(--ease); }
+.reveal--hidden{ opacity:0; transform:translateY(18px); }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width:980px){
+  .hero-inner{ grid-template-columns:1fr; }
+  .hero-visual{ order:-1; max-width:420px; margin:0 auto 12px; }
+  .about-grid{ grid-template-columns:1fr; }
+  .portrait-frame{ max-width:320px; }
+  .services-grid{ grid-template-columns:1fr; }
+  .steps{ grid-template-columns:1fr 1fr; row-gap:40px; }
+  .steps::before{ display:none; }
+  .case-grid{ grid-template-columns:1fr; }
+  .contact-grid{ grid-template-columns:1fr; }
+}
+
+@media (max-width:860px){
+  .main-nav, .header-cta{ display:none; }
+  .nav-toggle{ display:flex; }
+  .mobile-nav{ display:block; }
+}
+
+@media (max-width:640px){
+  .steps{ grid-template-columns:1fr; }
+  .gallery-grid{ grid-template-columns:repeat(2,1fr); }
+  .hero-actions{ flex-direction:column; align-items:flex-start; gap:18px; }
+  .case-head{ flex-direction:column; align-items:flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration:.01ms !important; transition-duration:.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#inicio">Saltar al contenido principal</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="#top">
+      <span class="logo__main">Caminos</span>
+      <span class="logo__sub">Arquitecto</span>
+    </a>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <ul>
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#metodo">Proyectos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--primary btn--small header-cta" href="#contacto">Hablemos</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav id="mobileNav" class="mobile-nav" aria-label="Navegación móvil">
+    <ul>
+      <li><a href="#sobre-mi">Sobre mí</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#metodo">Proyectos</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero corner-marks" id="inicio" aria-labelledby="hero-heading">
+    <span class="mark mark--tl" aria-hidden="true"></span>
+    <span class="mark mark--tr" aria-hidden="true"></span>
+    <span class="mark mark--bl" aria-hidden="true"></span>
+    <span class="mark mark--br" aria-hidden="true"></span>
+
+    <div class="hero-inner">
+      <div class="hero-copy reveal">
+        <p class="eyebrow">Estudio de arquitectura — César Caminos Fernández</p>
+        <h1 id="hero-heading">Arquitectura pensada para vivir con calma</h1>
+        <p class="hero-subtitle">Espacios diáfanos, luz natural y grandes ventanales de perfilería negra definen cada proyecto. Yo me encargo del camino técnico —de la idea al certificado— para que solo tengas que ocuparte de habitarlo.</p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="#contacto">Hablemos de tu proyecto</a>
+          <a class="btn btn--ghost" href="#metodo">Ver cómo trabajo ↓</a>
+        </div>
+        <p class="hero-meta">Arquitecto colegiado · Metodología BIM · Extremadura</p>
+      </div>
+
+      <div class="hero-visual reveal" aria-hidden="true">
+        <svg class="hero-illustration" viewBox="0 0 640 520" xmlns="http://www.w3.org/2000/svg">
+          <!-- suelo -->
+          <line x1="40" y1="430" x2="600" y2="430" stroke="var(--ink)" stroke-width="1.5"/>
+
+          <!-- volumen principal -->
+          <rect x="90" y="130" width="330" height="300" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+          <!-- volumen bajo anexo -->
+          <rect x="420" y="260" width="160" height="170" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+
+          <!-- gran ventanal de perfilería negra -->
+          <rect x="130" y="180" width="230" height="210" fill="none" stroke="var(--ink)" stroke-width="3"/>
+          <line x1="207" y1="180" x2="207" y2="390" stroke="var(--ink)" stroke-width="3"/>
+          <line x1="283" y1="180" x2="283" y2="390" stroke="var(--ink)" stroke-width="3"/>
+          <line x1="130" y1="250" x2="360" y2="250" stroke="var(--ink)" stroke-width="3"/>
+          <line x1="130" y1="320" x2="360" y2="320" stroke="var(--ink)" stroke-width="3"/>
+
+          <!-- patio interior acristalado -->
+          <rect x="460" y="300" width="70" height="130" fill="none" stroke="var(--ink)" stroke-width="2.5"/>
+          <line x1="495" y1="300" x2="495" y2="430" stroke="var(--ink)" stroke-width="2.5"/>
+          <line x1="495" y1="420" x2="495" y2="360" stroke="var(--bronze)" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="495" y1="375" x2="485" y2="365" stroke="var(--bronze)" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="495" y1="368" x2="505" y2="358" stroke="var(--bronze)" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="495" y1="360" x2="488" y2="350" stroke="var(--bronze)" stroke-width="1.5" stroke-linecap="round"/>
+
+          <!-- luz natural entrando -->
+          <line x1="560" y1="50" x2="505" y2="105" stroke="var(--bronze)" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="585" y1="70" x2="525" y2="120" stroke="var(--bronze)" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="605" y1="95" x2="548" y2="138" stroke="var(--bronze)" stroke-width="1.5" stroke-linecap="round"/>
+
+          <!-- linea de cota tecnica -->
+          <line x1="130" y1="449" x2="130" y2="461" stroke="var(--ink)" stroke-width="1"/>
+          <line x1="360" y1="449" x2="360" y2="461" stroke="var(--ink)" stroke-width="1"/>
+          <line x1="130" y1="430" x2="130" y2="449" stroke="var(--ink)" stroke-width="1" stroke-dasharray="2 3"/>
+          <line x1="360" y1="430" x2="360" y2="449" stroke="var(--ink)" stroke-width="1" stroke-dasharray="2 3"/>
+          <line x1="130" y1="455" x2="360" y2="455" stroke="var(--ink)" stroke-width="1"/>
+          <text x="245" y="478" text-anchor="middle">2,30 M</text>
+
+          <!-- marca de referencia -->
+          <circle cx="62" cy="400" r="8" fill="none" stroke="var(--ink)" stroke-width="1"/>
+          <line x1="62" y1="390" x2="62" y2="410" stroke="var(--ink)" stroke-width="1"/>
+          <line x1="52" y1="400" x2="72" y2="400" stroke="var(--ink)" stroke-width="1"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SOBRE MÍ ============ -->
+  <section class="about" id="sobre-mi" aria-labelledby="about-heading">
+    <div class="section-inner about-grid">
+
+      <div class="about-portrait corner-marks reveal">
+        <span class="mark mark--tl" aria-hidden="true"></span>
+        <span class="mark mark--tr" aria-hidden="true"></span>
+        <span class="mark mark--bl" aria-hidden="true"></span>
+        <span class="mark mark--br" aria-hidden="true"></span>
+        <div class="portrait-frame">
+          <!-- Sustituir por una fotografía de retrato real del arquitecto -->
+          <span class="portrait-mono" aria-hidden="true">C·C</span>
+          <p class="portrait-caption">Fotografía de retrato<br>— sustituir por imagen real —</p>
+        </div>
+        <p class="credentials">Arquitecto colegiado · Metodología BIM · Con base en Extremadura</p>
+      </div>
+
+      <div class="about-copy reveal">
+        <p class="eyebrow">Sobre mí</p>
+        <h2 id="about-heading">Detrás de cada proyecto</h2>
+        <blockquote class="pull-quote">«La luz natural no es un lujo: es el punto de partida.»</blockquote>
+        <p>Soy César Caminos Fernández, arquitecto, y llevo toda mi trayectoria persiguiendo la misma idea: que la luz no sea un añadido, sino el punto de partida de cada proyecto. Me obsesiona el instante en que un ventanal de suelo a techo cambia por completo una estancia, o en que un patio interior acristalado consigue que la luz llegue hasta el rincón más profundo de la casa. Diseño espacios diáfanos, sin ruido visual, pensados para que quien los habite respire calma desde el primer día.</p>
+        <p>Detrás de cada línea limpia hay un trabajo técnico que no se ve, pero que lo sostiene todo. Trabajo con metodología BIM para modelar cada proyecto con precisión antes de que se coloque el primer ladrillo, y cuido especialmente la eficiencia energética: orientación, aislamientos, ventilación cruzada. Variables que, bien resueltas, convierten una vivienda bonita en una vivienda que funciona de verdad, hoy y dentro de veinte años.</p>
+        <p>Sé que un proyecto de obra nueva o una reforma pueden parecer un mundo de trámites y decisiones técnicas. Mi papel es quitarte ese peso de encima: te acompaño desde el primer boceto hasta el último certificado, con un lenguaje claro y sin jerga innecesaria, para que tu experiencia como cliente sea tan sencilla como el resultado final.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ SERVICIOS ============ -->
+  <section class="services" id="servicios" aria-labelledby="services-heading">
+    <div class="section-inner">
+      <div class="section-head reveal">
+        <p class="eyebrow">Servicios</p>
+        <h2 id="services-heading">Tres formas de trabajar contigo</h2>
+        <p class="section-intro">Un mismo estudio, tres frentes que casi siempre van de la mano en un proyecto real.</p>
+      </div>
+
+      <div class="services-grid">
+
+        <article class="service-card reveal">
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="8" y="18" width="32" height="22"/>
+              <rect x="16" y="24" width="16" height="12"/>
+              <line x1="24" y1="24" x2="24" y2="36"/>
+              <line x1="16" y1="30" x2="32" y2="30"/>
+              <line x1="34" y1="10" x2="30" y2="16"/>
+              <line x1="40" y1="12" x2="35" y2="17"/>
+            </svg>
+          </div>
+          <h3>Vivienda y Reforma</h3>
+          <p class="service-tagline">Del solar vacío a la casa que imaginabas</p>
+          <p>Proyectos de obra nueva, reformas integrales y rehabilitaciones que parten de cómo quieres vivir, no de un catálogo de estilos. Diseño espacios diáfanos, con entrada de luz natural y una relación directa con el exterior, adaptados a tu día a día real.</p>
+          <ul class="tag-list">
+            <li>Obra nueva</li>
+            <li>Reforma integral</li>
+            <li>Rehabilitación</li>
+            <li>Interiorismo</li>
+          </ul>
+        </article>
+
+        <article class="service-card reveal">
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M24 8 C34 12 38 22 24 40 C10 22 14 12 24 8 Z"/>
+              <line x1="24" y1="13" x2="24" y2="34"/>
+              <polyline points="33,33 37,29 41,33"/>
+              <line x1="37" y1="29" x2="37" y2="39"/>
+            </svg>
+          </div>
+          <h3>Eficiencia y Sostenibilidad</h3>
+          <p class="service-tagline">Una casa que también funciona en la factura</p>
+          <p>Certificados energéticos, estudios de mejora de eficiencia y soluciones de accesibilidad que reducen el consumo y alargan la vida útil del edificio. Sostenibilidad entendida como sentido común: menos gasto, más confort, cero complicaciones normativas.</p>
+          <ul class="tag-list">
+            <li>Certificado energético</li>
+            <li>Mejora de eficiencia</li>
+            <li>Accesibilidad</li>
+            <li>Adecuación normativa</li>
+          </ul>
+        </article>
+
+        <article class="service-card reveal">
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round">
+              <polygon points="24,6 40,14 24,22 8,14" fill="var(--glass)"/>
+              <polygon points="8,14 24,22 24,38 8,30"/>
+              <polygon points="40,14 24,22 24,38 40,30"/>
+            </svg>
+          </div>
+          <h3>Consultoría Técnica y BIM</h3>
+          <p class="service-tagline">Precisión antes de construir</p>
+          <p>Asesoramiento técnico, redacción de memorias y modelado BIM que anticipan cada detalle constructivo antes de que empiecen las obras. Menos imprevistos en obra, decisiones mejor informadas y una gestión documental impecable de principio a fin.</p>
+          <ul class="tag-list">
+            <li>Modelado BIM 3D</li>
+            <li>Memorias técnicas</li>
+            <li>Dirección de obra</li>
+            <li>Asesoramiento</li>
+          </ul>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MÉTODO / PLANTILLA DE PROYECTO ============ -->
+  <section class="method" id="metodo" aria-labelledby="method-heading">
+    <div class="section-inner">
+      <div class="section-head reveal">
+        <p class="eyebrow">Método de trabajo</p>
+        <h2 id="method-heading">Cada proyecto, contado en cuatro tiempos</h2>
+        <p class="section-intro">Cada proyecto construido responde a una lógica propia. Así es como lo cuento, paso a paso, para que se entienda no solo el resultado, sino las decisiones que hay detrás.</p>
+      </div>
+
+      <ol class="steps reveal">
+        <li class="step">
+          <span class="step-number" aria-hidden="true">01</span>
+          <h3>El desafío</h3>
+          <p>El punto de partida: el solar, la normativa, el presupuesto y, sobre todo, cómo vive —o quiere vivir— quien va a habitar el espacio.</p>
+        </li>
+        <li class="step">
+          <span class="step-number" aria-hidden="true">02</span>
+          <h3>La solución de diseño</h3>
+          <p>La estrategia arquitectónica: orientación, recorrido de la luz, materialidad y organización de los espacios que dan forma a la idea.</p>
+        </li>
+        <li class="step">
+          <span class="step-number" aria-hidden="true">03</span>
+          <h3>Los datos técnicos</h3>
+          <p>Superficie construida, calificación energética, plazos y presupuesto orientativo: el diseño traducido en cifras concretas.</p>
+        </li>
+        <li class="step">
+          <span class="step-number" aria-hidden="true">04</span>
+          <h3>Planos y renders</h3>
+          <p>El proyecto tomando forma: plantas, secciones, alzados y renders que permiten recorrer la vivienda antes de que exista.</p>
+        </li>
+      </ol>
+
+      <!-- Ficha de ejemplo: plantilla reutilizable para cada proyecto real del portfolio -->
+      <div class="case-example corner-marks reveal">
+        <span class="mark mark--tl" aria-hidden="true"></span>
+        <span class="mark mark--tr" aria-hidden="true"></span>
+        <span class="mark mark--bl" aria-hidden="true"></span>
+        <span class="mark mark--br" aria-hidden="true"></span>
+
+        <span class="case-badge">Ejemplo de ficha — plantilla</span>
+
+        <div class="case-head">
+          <h3>Vivienda entre Patios</h3>
+          <p class="case-meta">[Ubicación] · [Año] · Ejemplo ilustrativo</p>
+        </div>
+
+        <div class="case-grid">
+          <div class="case-block">
+            <span class="case-label">01 — El desafío</span>
+            <p>Ampliar una vivienda unifamiliar sin perder luz ni intimidad, en una parcela estrecha orientada a norte.</p>
+          </div>
+          <div class="case-block">
+            <span class="case-label">02 — La solución</span>
+            <p>Un patio interior acristalado como núcleo de luz, que organiza el resto de estancias a su alrededor.</p>
+          </div>
+          <div class="case-block">
+            <span class="case-label">03 — Datos técnicos</span>
+            <p class="case-data">180 m² construidos · Calificación energética A · 14 meses de plazo</p>
+          </div>
+          <div class="case-block case-block--gallery">
+            <span class="case-label">04 — Planos y renders</span>
+            <div class="gallery-grid">
+              <div class="gallery-tile">
+                <svg viewBox="0 0 32 32" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"><rect x="3" y="5" width="26" height="22"/><circle cx="11" cy="13" r="2.5"/><polyline points="3,23 12,16 19,21 29,12"/></svg>
+                <span>Render</span>
+              </div>
+              <div class="gallery-tile">
+                <svg viewBox="0 0 32 32" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"><rect x="4" y="4" width="24" height="24"/><line x1="16" y1="4" x2="16" y2="16"/><line x1="4" y1="16" x2="28" y2="16"/><path d="M16 16 A6 6 0 0 1 22 22"/></svg>
+                <span>Planta</span>
+              </div>
+              <div class="gallery-tile">
+                <svg viewBox="0 0 32 32" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"><polyline points="4,26 4,14 14,14 14,6 28,6 28,26"/></svg>
+                <span>Sección</span>
+              </div>
+              <div class="gallery-tile">
+                <svg viewBox="0 0 32 32" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"><circle cx="14" cy="14" r="9"/><line x1="20.5" y1="20.5" x2="28" y2="28"/><line x1="14" y1="10" x2="14" y2="18"/><line x1="10" y1="14" x2="18" y2="14"/></svg>
+                <span>Detalle</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="case-note">Esta ficha es una plantilla. Sustitúyela por tus proyectos reales, con fotografías, planos y datos definitivos.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ CONTACTO ============ -->
+  <section class="contact corner-marks corner-marks--light" id="contacto" aria-labelledby="contact-heading">
+    <span class="mark mark--tl" aria-hidden="true"></span>
+    <span class="mark mark--tr" aria-hidden="true"></span>
+    <span class="mark mark--bl" aria-hidden="true"></span>
+    <span class="mark mark--br" aria-hidden="true"></span>
+
+    <div class="section-inner contact-grid">
+      <div class="contact-copy reveal">
+        <p class="eyebrow eyebrow--light">Contacto</p>
+        <h2 id="contact-heading">Hablemos de tu proyecto</h2>
+        <p>Ya tengas un solar, una vivienda que reformar o simplemente una idea todavía sin forma, el primer paso es siempre el mismo: una conversación sin compromiso. Cuéntame qué necesitas y te diré, con honestidad, cómo lo plantearía, en qué plazos y con qué presupuesto orientativo.</p>
+        <p class="contact-note">Respondo personalmente en menos de 48 horas laborables</p>
+
+        <ul class="contact-details">
+          <li>
+            <span>Email</span>
+            <!-- Sustituir por el email real del estudio -->
+            <a href="mailto:hola@caminosarquitecto.com">hola@caminosarquitecto.com</a>
+          </li>
+          <li>
+            <span>Teléfono</span>
+            <!-- Sustituir por el teléfono real del estudio -->
+            <a href="tel:+34600000000">+34 600 00 00 00</a>
+          </li>
+          <li>
+            <span>Zona de trabajo</span>
+            <a href="#" aria-hidden="true" tabindex="-1" style="pointer-events:none;">Extremadura y alrededores</a>
+          </li>
+        </ul>
+      </div>
+
+      <form class="contact-form reveal" id="contactForm">
+        <div class="form-row">
+          <label for="nombre">Nombre</label>
+          <input id="nombre" name="nombre" type="text" required autocomplete="name">
+        </div>
+        <div class="form-row">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required autocomplete="email">
+        </div>
+        <div class="form-row">
+          <label for="telefono">Teléfono <span>(opcional)</span></label>
+          <input id="telefono" name="telefono" type="tel" autocomplete="tel">
+        </div>
+        <div class="form-row">
+          <label for="tipo">Tipo de proyecto</label>
+          <select id="tipo" name="tipo">
+            <option>Obra nueva</option>
+            <option>Reforma o rehabilitación</option>
+            <option>Eficiencia energética / certificados</option>
+            <option>Consultoría técnica / BIM</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="mensaje">Cuéntame tu idea</label>
+          <textarea id="mensaje" name="mensaje" rows="4" required></textarea>
+        </div>
+        <button class="btn btn--light" type="submit">Enviar mensaje</button>
+        <p class="form-note">Al enviar, se abrirá tu programa de correo con el mensaje ya redactado.</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="section-inner footer-inner">
+    <div class="footer-brand">
+      Caminos Arquitecto
+      <span>César Caminos Fernández — Arquitecto colegiado</span>
+    </div>
+    <ul class="footer-social">
+      <!-- Sustituir por los enlaces reales -->
+      <li><a href="#">Instagram</a></li>
+      <li><a href="#">LinkedIn</a></li>
+    </ul>
+    <ul class="footer-links">
+      <li><a href="#">Aviso legal</a></li>
+      <li><a href="#">Política de privacidad</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Caminos Arquitecto. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* --- menú móvil --- */
+  var navToggle = document.getElementById('navToggle');
+  var mobileNav = document.getElementById('mobileNav');
+  if (navToggle && mobileNav) {
+    navToggle.addEventListener('click', function(){
+      var isOpen = mobileNav.classList.toggle('is-open');
+      navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+    mobileNav.querySelectorAll('a').forEach(function(link){
+      link.addEventListener('click', function(){
+        mobileNav.classList.remove('is-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  /* --- revelado suave al hacer scroll (respeta prefers-reduced-motion) --- */
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    var revealEls = document.querySelectorAll('.reveal');
+    revealEls.forEach(function(el){ el.classList.add('reveal--hidden'); });
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.classList.remove('reveal--hidden');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(function(el){ io.observe(el); });
+  }
+
+  /* --- formulario de contacto: abre el cliente de correo con los datos --- */
+  var form = document.getElementById('contactForm');
+  if (form) {
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var data = new FormData(form);
+      var nombre = (data.get('nombre') || '').toString().trim();
+      var email = (data.get('email') || '').toString().trim();
+      var telefono = (data.get('telefono') || '').toString().trim();
+      var tipo = (data.get('tipo') || '').toString().trim();
+      var mensaje = (data.get('mensaje') || '').toString().trim();
+
+      var subject = 'Nueva consulta de ' + (nombre || 'un cliente potencial');
+      var body =
+        'Nombre: ' + nombre + '\n' +
+        'Email: ' + email + '\n' +
+        'Teléfono: ' + (telefono || 'No indicado') + '\n' +
+        'Tipo de proyecto: ' + tipo + '\n\n' +
+        'Mensaje:\n' + mensaje;
+
+      // Sustituir por el email real del estudio
+      var mailto = 'mailto:hola@caminosarquitecto.com' +
+        '?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(body);
+
+      window.location.href = mailto;
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
